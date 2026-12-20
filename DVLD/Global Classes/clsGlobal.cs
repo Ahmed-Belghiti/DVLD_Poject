@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.Win32;
 using DVLD_Buisness;
 
 
@@ -13,6 +14,72 @@ namespace DVLD.Classes
     internal static  class clsGlobal
     {
         public static clsUser CurrentUser;
+        public static bool RememberUsernameAndPasswordWithRegistry(string Username, string Password)
+        {
+
+            // Specify the Registry key and path
+            string keyPath = @"HKEY_CURRENT_USER\SOFTWARE\DVLD_Project";
+            string valueName = "UsernameAndPassword";
+            string valueData = "";
+            if (Username !="" && Password != "")
+            {
+                 valueData = Username + "#//#" + Password;
+
+            }
+            
+            
+
+            try
+            {   
+                // Write the value to the Registry
+                Registry.SetValue(keyPath, valueName, valueData, RegistryValueKind.String);
+
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"An error occurred: {ex.Message}");
+                return false;
+            }
+           
+        }
+        public static bool GetStoredCredentialFromRegistry(ref string Username, ref string Password)
+        {
+            // Specify the Registry key and path
+            string keyPath = @"HKEY_CURRENT_USER\SOFTWARE\DVLD_Project";
+            string valueName = "UsernameAndPassword";
+
+
+            try
+            {
+                // Read the value from the Registry
+                string value = Registry.GetValue(keyPath, valueName, null) as string;
+
+
+                if (value != null && value != "")
+                {
+                     // Output each line of data to the console
+                    string[] result = value.Split(new string[] { "#//#" }, StringSplitOptions.None);
+
+                    Username = result[0];
+                    Password = result[1];
+                    return true;
+                }
+                else
+                {
+                   
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"An error occurred: {ex.Message}");
+                return false;
+            }
+        }
+
+
 
         public static bool RememberUsernameAndPassword(string Username, string Password)
         {

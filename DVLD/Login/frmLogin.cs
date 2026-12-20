@@ -35,13 +35,14 @@ namespace DVLD.Login
                 if (chkRememberMe.Checked )
                 {
                     //store username and password
-                    clsGlobal.RememberUsernameAndPassword(txtUserName.Text.Trim(), txtPassword.Text.Trim());
+                    //clsGlobal.RememberUsernameAndPassword(txtUserName.Text.Trim(), txtPassword.Text.Trim());
+                    clsGlobal.RememberUsernameAndPasswordWithRegistry(txtUserName.Text.Trim(), txtPassword.Text.Trim());
 
                 } 
                   else
                 {
                     //store empty username and password
-                    clsGlobal.RememberUsernameAndPassword("", "");
+                    clsGlobal.RememberUsernameAndPasswordWithRegistry("", "");
 
                 }
 
@@ -72,7 +73,7 @@ namespace DVLD.Login
         {
             string UserName = "", Password = "";
 
-            if (clsGlobal.GetStoredCredential(ref UserName, ref Password))
+            if (clsGlobal.GetStoredCredentialFromRegistry(ref UserName, ref Password))
             {
                 txtUserName.Text = UserName;
                 txtPassword.Text = Password;
@@ -89,6 +90,11 @@ namespace DVLD.Login
         }
 
         private void splitContainer1_Panel2_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void chkRememberMe_CheckedChanged(object sender, EventArgs e)
         {
 
         }
