@@ -5,7 +5,7 @@ namespace DVLD_DataAccess
 {
     public class clsDataAccessSettings
     {
-        public static string ConnectionString =>
+        public static string ConnectionString =
             ConfigurationManager.ConnectionStrings["DVLD"].ConnectionString;
     }
 }
